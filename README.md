@@ -3,6 +3,20 @@
 > **SIMULATION MODE – NOT FOR REAL EMERGENCY USE**  
 > This is an academic minor-project demonstration. It does **not** send real WhatsApp messages, issue real emergency warnings, scrape protected websites, or provide operationally verified flood predictions.
 
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-floodalertsystem.vercel.app-06B6D4?style=flat-square&logo=vercel&logoColor=white)](https://floodalertsystem.vercel.app)
+
+> **Live Demo:** [https://floodalertsystem.vercel.app](https://floodalertsystem.vercel.app) *(Academic simulation mode — no real emergency alerts sent.)*
+
+## Architecture
+```mermaid
+flowchart LR
+    CSV["CSV / Demo Feed<br/>(PapaParse)"] --> Prep["7-Stage Data Prep<br/>& Flood Filter"]
+    Prep --> Risk["Transparent Rule-Based<br/>Risk Score (0–100)"]
+    Risk --> LLM["Groq LLM Alert Route<br/>(Rule-Based Fallback)"]
+    LLM --> UI["Next.js Dashboard +<br/>Leaflet Map + EN/HI/MR Preview"]
+```
+
 ---
 
 ## Overview
@@ -76,3 +90,10 @@ npm start
 - `lib/integrations/` – Planned n8n & WhatsApp Business API abstractions
 - `lib/storage/` – LocalStorage persistence helpers
 - `types/` – TypeScript domain definitions
+
+---
+
+## Author
+
+**Yogesh Kshirsagar** — B.Tech CSE (AI/ML) '29, MIT Academy of Engineering, Pune  
+[GitHub](https://github.com/YogeshKshirsagar-2512) · [LinkedIn](https://www.linkedin.com/in/yogesh-kshirsagar-5a612a3b1)
